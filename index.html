@@ -12,56 +12,67 @@
 <header>
     <h1>My Portfolio</h1>
     <nav>
-        <a href="#about">About</a>
-        <a href="#projects">Projects</a>
-        <a href="#contact">Contact</a>
-        <button id="themeToggle">🌙</button>
+        <button onclick="showSection('about')">About</button>
+        <button onclick="showSection('projects')">Projects</button>
+        <button onclick="showSection('contact')">Contact</button>
     </nav>
 </header>
 
-<section id="about">
-    <h2>About Me</h2>
-    <p>Hello! My name is Ghazi Alansari and I'm a Software Engineer student. I am interested in web development and software engineering.</p>
-    <p>Future Software Engineer building responsive applications.</p>
+<!-- About -->
+<section id="about" class="tab">
+    <div class="card">
+        <h2>About Me</h2>
+        <p>Hello! I'm a Computer Science student passionate about web development.</p>
+        <p>Future Software Engineer building modern and responsive applications.</p>
+
+        <input type="text" id="nameInput" placeholder="Enter your name">
+        <button onclick="saveName()">Save</button>
+        <p id="greeting"></p>
+    </div>
 </section>
 
-<section id="projects">
+<!-- Projects -->
+<section id="projects" class="tab">
     <h2>Projects</h2>
 
-    <div class="project">
-        <h3>KFUPM Ride Sharing App (Frontend)</h3>
-        <p>
-            This project is a frontend interface for a ride-sharing application designed for KFUPM students.
-            It helps students find affordable rides within the university community by connecting drivers 
-            and passengers in a safe and convenient way. The interface focuses on usability and accessibility 
-            to ensure smooth booking and ride management.
-        </p>
-    </div>
+    <div class="project-container">
 
-    <div class="project">
-        <h3>Simple To-Do Application</h3>
+        <div class="project-card">
+            <h3>KFUPM Ride Sharing App</h3>
             <p>
-            This project is a basic task management web application that allows users to create, manage, 
-            and track their daily tasks efficiently. It was developed using HTML, CSS, and JavaScript to 
-            practice DOM manipulation and interactive user interface design.
-        </p>
+                A frontend platform that connects KFUPM students for affordable ride sharing
+                within the campus community.
+            </p>
+        </div>
+
+        <div class="project-card">
+            <h3>To-Do Application</h3>
+            <p>
+                A simple and interactive task manager built with JavaScript to help users
+                organize daily tasks efficiently.
+            </p>
+        </div>
+
     </div>
-
-
 </section>
 
-<section id="contact">
-    <h2>Contact Me</h2>
+<!-- Contact -->
+<section id="contact" class="tab">
+    <div class="card">
+        <h2>Contact Me</h2>
 
-    <form>
-        <input type="text" placeholder="Name" required>
-        <input type="email" placeholder="Email" required>
-        <textarea placeholder="Message"></textarea>
-        <button type="submit">Send</button>
-    </form>
+        <form onsubmit="return validateForm()">
+            <input type="text" id="name" placeholder="Name"><br><br>
+            <input type="email" id="email" placeholder="Email"><br><br>
+            <textarea id="message" placeholder="Message"></textarea><br><br>
+            <button type="submit">Send</button>
+        </form>
 
+        <p id="formMessage"></p>
+    </div>
 </section>
 
 <script src="js/script.js"></script>
+
 </body>
 </html>
